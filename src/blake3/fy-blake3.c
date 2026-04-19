@@ -5,7 +5,11 @@
 #include <assert.h>
 #include <stdbool.h>
 #include <stdint.h>
+#ifdef _WIN32
+#include "fy-win32-compat.h"
+#else
 #include <alloca.h>
+#endif
 #include <stdlib.h>
 #include <errno.h>
 

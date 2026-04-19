@@ -13,7 +13,11 @@
 #include <stdbool.h>
 #include <string.h>
 #include <stdio.h>
+#ifdef _WIN32
+#include "fy-win32-compat.h"
+#else
 #include <alloca.h>
+#endif
 #include <pthread.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -21,7 +25,11 @@
 #include <limits.h>
 
 #if defined(__linux__)
+#ifdef _WIN32
+#include "fy-win32-compat.h"
+#else
 #include <sys/syscall.h>
+#endif
 #include <linux/futex.h>
 #endif
 

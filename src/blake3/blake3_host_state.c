@@ -6,7 +6,11 @@
 #include <stdbool.h>
 #include <string.h>
 #include <stdio.h>
+#ifdef _WIN32
+#include "fy-win32-compat.h"
+#else
 #include <alloca.h>
+#endif
 #include <pthread.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -14,7 +18,11 @@
 #include <errno.h>
 #include <sys/types.h>
 #include <sys/stat.h>
+#ifdef _WIN32
+#include "fy-win32-compat.h"
+#else
 #include <sys/mman.h>
+#endif
 
 #include "fy-bit64.h"
 

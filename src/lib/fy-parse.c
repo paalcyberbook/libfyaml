@@ -11,10 +11,18 @@
 
 #include <stdio.h>
 #include <string.h>
+#ifdef _WIN32
+#include "fy-win32-compat.h"
+#else
 #include <sys/mman.h>
+#endif
 #include <sys/types.h>
 #include <sys/stat.h>
+#ifdef _WIN32
+#include "fy-win32-compat.h"
+#else
 #include <sys/ioctl.h>
+#endif
 #include <fcntl.h>
 #include <unistd.h>
 #include <assert.h>

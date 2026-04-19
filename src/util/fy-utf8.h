@@ -15,7 +15,11 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <assert.h>
+#ifdef _WIN32
+#include "fy-win32-compat.h"
+#else
 #include <alloca.h>
+#endif
 
 #include "fy-utils.h"
 

@@ -15,10 +15,16 @@
 # include <machine/endian.h>
 #elif defined(__NetBSD__) || defined(__FreeBSD__) || defined(__DragonFly__)
 # include <sys/endian.h>
-#elif defined(_MSC_VER)
-# include <winsock2.h>
-# ifdef __GNUC__
-#  include <sys/param.h>
+#elif defined(_MSC_VER) || defined(__MINGW32__) || defined(__MINGW64__) || defined(_WIN32)
+# /* mingw/Windows: define endian manually (x86 is little-endian) */
+# ifndef __BYTE_ORDER
+#  define __BYTE_ORDER  1234
+# endif
+# ifndef __LITTLE_ENDIAN
+#  define __LITTLE_ENDIAN 1234
+# endif
+# ifndef __BIG_ENDIAN
+#  define __BIG_ENDIAN 4321
 # endif
 #else
 # error unsupported platform

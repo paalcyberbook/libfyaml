@@ -21,7 +21,11 @@
 #endif
 
 #if defined(__linux__)
+#ifdef _WIN32
+#include "fy-win32-compat.h"
+#else
 #include <sys/sysmacros.h>
+#endif
 #endif
 
 #include "blake3.h"

@@ -6,7 +6,11 @@
 #include <stdbool.h>
 #include <string.h>
 #include <stdio.h>
+#ifdef _WIN32
+#include "fy-win32-compat.h"
+#else
 #include <alloca.h>
+#endif
 #include <stdlib.h>
 #include <unistd.h>
 

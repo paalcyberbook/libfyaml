@@ -16,10 +16,18 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include <unistd.h>
+#ifdef _WIN32
+#include "fy-win32-compat.h"
+#else
 #include <termios.h>
+#endif
 
 #if defined(__linux__)
+#ifdef _WIN32
+#include "fy-win32-compat.h"
+#else
 #include <sys/sysmacros.h>
+#endif
 #endif
 
 #if defined(__APPLE__) && (_POSIX_C_SOURCE < 200809L)

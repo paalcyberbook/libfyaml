@@ -17,10 +17,18 @@
 #include <unistd.h>
 #include <fcntl.h>
 #include <unistd.h>
+#ifdef _WIN32
+#include "fy-win32-compat.h"
+#else
 #include <sys/mman.h>
+#endif
 #include <sys/types.h>
 #include <sys/stat.h>
+#ifdef _WIN32
+#include "fy-win32-compat.h"
+#else
 #include <alloca.h>
+#endif
 #include <stdbool.h>
 #include <getopt.h>
 #include <ctype.h>
